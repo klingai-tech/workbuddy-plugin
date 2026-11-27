@@ -2,7 +2,7 @@
   "mcpServers": {
     "kling-ai-plugin": {
       "type": "streamable-http",
-      "url": "https://kling.ai/mcp/plugin",
+      "url": "https://kling-ai-sgp.prt.kuaishou.com/mcp",
       "timeout": 30000
     }
   }

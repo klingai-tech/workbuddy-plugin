@@ -5,6 +5,9 @@ description: Write Kling AI video prompts or storyboards in WorkBuddy, request m
 
 # Kling AI video generation
 
+Before using the creative rules below, follow [creative workflow routing](../kling-ai-plugin/references/workflow-routing.md), including prompt-only work and direct Skill invocation. Continue an existing route without rediscovery. A selected remote package owns the objective; stop using bundled creative guidance and follow its entry and required files. On `direct`, preserve the original prompt/settings and use execution checks only. Apply the creative defaults below only on `bundled`. Incomplete tool discovery or catalog/read failure blocks automatic local fallback.
+
+
 Use live tools and models from `kling-ai-plugin` in this package's `mcp.json`. Identify the deliverable for this turn.
 
 | Current request | Deliverable |

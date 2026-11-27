@@ -80,7 +80,7 @@ for (const [label, mutate] of [
     value.mcpServers["kling-ai-plugin"].url = "https://example.invalid/mcp";
   })],
   ["China endpoint in Global config", (dir) => changeJson(dir, "mcp.json", (value) => {
-    value.mcpServers["kling-ai-plugin"].url = "https://klingai.com/mcp/plugin";
+    value.mcpServers["kling-ai-plugin"].url = "https://kling-ai.prt.kuaishou.com/mcp";
   })],
   ["China website in Global documentation", (dir) => {
     const path = join(dir, "README.md");

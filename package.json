@@ -7,7 +7,8 @@
   "scripts": {
     "check": "node scripts/verify-package.mjs",
     "pack:release": "python3 scripts/package-release.py",
-    "test": "node scripts/verify-package.mjs && node --test tests/package.test.mjs"
+    "test": "node scripts/verify-package.mjs && node --test tests/*.test.mjs",
+    "test:routing": "node scripts/test-workflow-routing.mjs"
   },
   "engines": {
     "node": ">=18.0.0"
