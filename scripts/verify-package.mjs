@@ -36,7 +36,7 @@ check(connector.description_en === connector.description, "English connector des
 check(packageJson.license === "MIT" && packageJson.author === "KLING AI Pte Ltd", "unexpected release license or author");
 check(Object.keys(mcp.mcpServers ?? {}).join() === "kling-ai-plugin", "only kling-ai-plugin may be registered");
 const server = mcp.mcpServers?.["kling-ai-plugin"];
-check(server?.url === "https://klingai.com/mcp/plugin", "unexpected release MCP URL");
+check(server?.url === "https://kling-ai.prt.kuaishou.com/mcp", "unexpected release MCP URL");
 check(server?.type === "streamable-http", "Kling MCP transport must be streamable-http");
 check(server?.timeout === 30000, "Kling MCP timeout must remain 30000");
 check(connector.auth_mode === "server-side", "Kling OAuth must use WorkBuddy server-side authorization");

@@ -14,7 +14,7 @@
     "auth_type": "mcp_oauth",
     "data": {
       "mcp_oauth": {
-        "server_url": "https://klingai.com/mcp/plugin",
+        "server_url": "https://kling-ai.prt.kuaishou.com/mcp",
         "scopes": "generation.create generation.read account.credit.read"
       }
     }

@@ -7,6 +7,15 @@ description: 在 WorkBuddy 中为 Kling AI 编写图像提示词、视频提示�
 
 使用本包 `mcp.json` 中的 `kling-ai-plugin` 连接器。OAuth 由 WorkBuddy 管理，不索取 API Key、不覆盖客户端注册信息，不在日志中保存凭证、私有账号字段或签名 URL。
 
+## Request routing
+
+Before applying creative guidance, follow [creative workflow routing](references/workflow-routing.md) for every new objective, including prompt-only writing, storyboards, and advertising plans. First check submission state: query a known `generationId` on its original connection; an attempted submission without a confirmed ID remains blocked. Reuse an existing `direct`, `bundled`, or `remote` route and its package/version and stage for continuation. Only an explicit request to preserve a completed plan and skip creative workflows selects direct execution; a detailed prompt alone does not.
+
+Obtain the configured connection's complete tool declarations, including all pagination. A search miss, similar-tool result, truncated result, or incomplete declaration does not prove that `skill_catalog` is absent. If complete declarations cannot be obtained, preserve the request and report the limitation, then pause routing before bundled creative steps. For text-only work, use currently accessible discovery without initiating login or querying models/credits.
+
+A loaded remote package owns creative instructions and required file reads; stop applying bundled creative guidance and defaults for that objective. Direct execution preserves the original prompt and confirmed settings and performs only necessary execution checks. The creative steps and defaults below apply only to the bundled route. Routing does not authorize generation, uploads, or extra deliverables.
+
+
 ## 按请求加载规则
 
 - 先区分本轮要交付的是创作文本、待确认的生成设置、已授权的生成，还是已有任务的结果。只写提示词或分镜时直接交付创作内容，无需查询账号或上传。只准备最终设置时查询实时能力，给出方案后等待用户确认。

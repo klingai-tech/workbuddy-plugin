@@ -1,8 +1,11 @@
 # 可灵 AI WorkBuddy 连接器（国内版）
 
+PRT branch `prt-cn` uses `https://kling-ai.prt.kuaishou.com/mcp`. Load this branch for PRT review; public marketplace installation instructions refer to the production release. Creative requests first discover the complete tool declarations and remote workflow catalog, including text-only plans. Search misses, truncated results and incomplete declarations pause routing instead of enabling local fallback.
+
+
 在 WorkBuddy 对话里用可灵 AI 生成图片和视频、查看生成进度，并复用主体库和动作库里的素材。
 
-`main` 分支适用于在 **klingai.com** 登录的可灵账号，连接地址为 `https://klingai.com/mcp/plugin`。海外账号请使用 [`global` 分支](https://github.com/klingai-tech/workbuddy-plugin/tree/global)。
+`main` 分支适用于在 **klingai.com** 登录的可灵账号，连接地址为 `https://kling-ai.prt.kuaishou.com/mcp`。海外账号请使用 [`global` 分支](https://github.com/klingai-tech/workbuddy-plugin/tree/global)。
 
 ## 快速开始
 
