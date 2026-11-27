@@ -29,3 +29,8 @@ test("routing reference resolves operational links inside this host package", ()
     }
   }
 });
+
+test("text-only entry cannot bypass read-only workflow routing", () => {
+  const entry = readFileSync(resolve(root, 'skills/kling-ai-plugin/SKILL.md'), "utf8");
+  assert.doesNotMatch(entry, /needs no MCP call|只写提示词或分镜时直接交付|仅创作时交付所需文本即结束/);
+});

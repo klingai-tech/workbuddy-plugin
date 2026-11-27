@@ -18,7 +18,7 @@ A loaded remote package owns creative instructions and required file reads; stop
 
 ## 按请求加载规则
 
-- 先区分本轮要交付的是创作文本、待确认的生成设置、已授权的生成，还是已有任务的结果。只写提示词或分镜时直接交付创作内容，无需查询账号或上传。只准备最终设置时查询实时能力，给出方案后等待用户确认。
+- 先区分本轮要交付的是创作文本、待确认的生成设置、已授权的生成，还是已有任务的结果。只写提示词或分镜时，先完成只读目录发现与流程匹配，再交付创作内容；无需查询模型、余额或上传。只准备最终设置时查询实时能力，给出方案后等待用户确认。
 - **图片生成提交前先查余额。** 调用 `text_to_image` 或 `image_to_image` 前，必须先调用同一连接的 `query_membership_and_credits`。未查到本轮余额、余额非正数或明确不足时，本轮不调用生成工具。暂停时按[恢复生成](references/tool-workflows.md#积分不足后的恢复)保留原任务。
 - 图片提示词、图片生成、编辑、海报与参考图创作使用[图像生成 Skill](../kling-ai-generate-image/SKILL.md)。图生图复用仍有效的原素材 URL，`inputType` 使用工具 Schema 的字面值，声明 `URL` 时使用大写 `URL`。
 - 视频提示词、分镜、缺少必需素材时的下一步、视频生成及选型使用[视频生成 Skill](../kling-ai-generate-video/SKILL.md)。生成时优先推荐当前账号返回且满足需求的 `omni_ref_video` 可灵 4.0 模型。
