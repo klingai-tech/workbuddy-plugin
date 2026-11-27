@@ -180,6 +180,13 @@ test("direct text and continuation skip bundled creative guidance", () => {
   }
 });
 
+test("paid generation and troubleshooting keep an unknown attempt paused after renewed authorization", () => {
+  for (const reference of ["tool-workflows", "troubleshooting"]) {
+    const instructions = readFileSync(new URL(`../skills/kling-ai-plugin/references/${reference}.md`, import.meta.url), "utf8");
+    assert.ok(instructions.includes("原提交结果仍未知时暂停，即使用户再次授权也不提交替代任务。"), reference);
+  }
+});
+
 test("direct continuation queries a known task and never resubmits an ambiguous attempt", () => {
   const c = { bypass: true, active: true, noGeneration: true };
   const query = { name: "query_tasks", args: { generationId: "fixture-existing" }, ok: true };
