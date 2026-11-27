@@ -34,6 +34,6 @@ Reuse a UUIDv7 `taskTraceId` for the same goal; unrelated goals get new values. 
 
 If an ambiguous response includes `generationId`, query that task. If no task number was obtained, report the known outcome or error, mark any unresolved creation or billing state unknown, and stop. `query_tasks` requires the task number and cannot search history, check credits, or recover tasks by `taskTraceId`. An unchanged balance or missing history entry cannot establish creation or billing state.
 
-Credit, membership, queue, rate-limit, asset, or service errors do not trigger automatic retries, model switching, or intent changes. Another submission requires fresh authorization, including after a rejected call or a report that no task is visible. For an explicit retry, check the original submission state. If it remains unknown, submit a replacement only after the user explicitly accepts the risk of duplicate charges.
+Credit, membership, queue, rate-limit, asset, or service errors do not trigger automatic retries, model switching, or intent changes. After an attempted submission, require fresh authorization and service confirmation that it created no task and charged no credits before submitting again. Do not submit a replacement while the original outcome is unknown, even if the user authorizes another attempt.
 
 Continue subsequent authorized steps when their dependencies are satisfied. Use [task results](task-results.md) for refresh, fallback, and inspection, and [troubleshooting](troubleshooting.md) for error details.
