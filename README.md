@@ -2,6 +2,8 @@
 
 Use Kling AI in a WorkBuddy chat to generate images and videos, track your tasks, and reuse assets from your subject and motion libraries.
 
+Creative requests first discover the complete tool declarations and remote workflow catalog, including text-only plans. Search misses, truncated results and incomplete declarations pause routing instead of enabling local fallback.
+
 The `global` branch is for Kling accounts that sign in at **kling.ai**. It connects to `https://kling.ai/mcp/plugin`. For the China edition, see the [`main` branch](https://github.com/klingai-tech/workbuddy-plugin/tree/main).
 
 ## Quick start

@@ -5,6 +5,9 @@ description: Write or refine Kling AI image prompts in WorkBuddy, or generate im
 
 # Kling AI image generation
 
+Before using the creative rules below, follow [creative workflow routing](../kling-ai-plugin/references/workflow-routing.md), including prompt-only work and direct Skill invocation. Continue an existing route without rediscovery. A selected remote package owns the objective; stop using bundled creative guidance and follow its entry and required files. On `direct`, preserve the original prompt/settings and use execution checks only. Apply the creative defaults below only on `bundled`. Incomplete tool discovery or catalog/read failure blocks automatic local fallback.
+
+
 For a prompt-only request, use [prompt construction](references/prompt-construction.md) to decide whether changes are needed and preserve the requested composition and edit scope, such as copy space on the left. Finish with the requested prompt. Account queries, uploads, model or output recommendations, and invitations to generate are outside this step.
 
 For generation preparation or submission, use live tools and models from `kling-ai-plugin` in this package's `mcp.json`. If the user asks for final settings only, verify the model, prompt, specifications, and reference roles. Present the settings and wait for approval.

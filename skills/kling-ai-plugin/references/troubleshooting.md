@@ -57,7 +57,7 @@ Use the current `query_membership_and_credits` balance and service responses. Mo
 
 ## Submission timeout with unknown creation state
 
-Do not replay generation. Follow [task results](task-results.md) to recover a known task or report unknown. `taskTraceId` is not an idempotency key. If creation cannot be ruled out, a replacement requires explicit user acceptance of potential duplicate charges.
+Do not replay generation. Follow [task results](task-results.md) to recover a known task or report unknown. `taskTraceId` is not an idempotency key. Do not submit a replacement while the original outcome is unknown, even if the user authorizes another attempt.
 
 ## Expired result links
 
