@@ -5,8 +5,11 @@ description: 在 WorkBuddy 中为 Kling AI 编写或优化图像提示词，或�
 
 # Kling AI 图像生成
 
-Before using the creative rules below, follow [creative workflow routing](../kling-ai-plugin/references/workflow-routing.md), including prompt-only work and direct Skill invocation. Continue an existing route without rediscovery. A selected remote package owns the objective; stop using bundled creative guidance and follow its entry and required files. On `direct`, preserve the original prompt/settings and use execution checks only. Apply the creative defaults below only on `bundled`. Incomplete tool discovery or catalog/read failure blocks automatic local fallback.
+先按[创作工作流选择规则](../kling-ai-plugin/references/workflow-routing.md)确定本次任务使用的流程。只写提示词或直接调用本技能时也要检查。已有流程就从上次的步骤继续，无需重新查询目录。
 
+- 远程工作流（`remote`）按所选工作流包的入口和必读文件执行，停用本地创作指引。
+- 直接执行（`direct`）保留原提示词和已确认的设置，只做必要的执行检查。
+- 本地工作流（`bundled`）使用下文的创作规则和默认设置。工具声明不完整、目录查询失败或文件读取失败时，暂停流程选择，不自动回退到本地工作流。
 
 只写或改提示词时，按[提示词构建](references/prompt-construction.md)判断是否需要修改，保留用户指定的构图和改动范围，例如左侧留白。交付提示词即结束，无需查询账号、上传、附加模型或规格建议，也无需询问是否生成。
 

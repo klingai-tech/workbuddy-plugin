@@ -15,26 +15,26 @@ const handoff = event("mcp__routing__skill_catalog", entry.args);
 
 test("entry tells new text-only objectives to list before choosing an ID", () => {
   const entryGuide = readFileSync(new URL("../skills/kling-ai-plugin/SKILL.md", import.meta.url), "utf8");
-  const routing = entryGuide.split("## Request routing")[1].split("## ")[0];
-  const listing = routing.indexOf("call it without `id` or `path` before matching or drafting");
-  assert.ok(routing.indexOf("including a text-only prompt, storyboard, or advertising plan") < listing);
-  assert.match(routing, /Only an exact ID supplied by the user permits a first call with `id`/);
-  assert.ok(listing >= 0 && listing < routing.indexOf("Read the selected package"));
+  const routing = entryGuide.split("## 选择工作流")[1].split("## ")[0];
+  const textOnly = routing.indexOf("只写提示词、分镜或广告方案");
+  const listing = routing.indexOf("先不传 `id` 和 `path` 查询目录");
+  assert.ok(textOnly >= 0 && textOnly < listing);
+  assert.match(routing, /只有用户给出确切 ID 时，首次调用才可直接传 `id`/);
+  assert.ok(listing < routing.indexOf("读取所选工作流包"));
 });
 
 test("creative routing requires complete declarations before declaring the catalog absent", () => {
   const entryGuide = readFileSync(new URL("../skills/kling-ai-plugin/SKILL.md", import.meta.url), "utf8");
-  assert.match(entryGuide, /complete tool declarations, including all pagination/);
-  assert.match(entryGuide, /pause routing before bundled creative steps/);
+  assert.match(entryGuide, /完整工具声明，取完所有分页/);
+  assert.match(entryGuide, /无法取得完整声明时，.*暂停选择工作流/);
   const guide = readFileSync(new URL("../skills/kling-ai-plugin/references/workflow-routing.md", import.meta.url), "utf8");
-  const discovery = guide.split("## Discover and select")[1].split("## Direct execution")[0];
-  assert.match(discovery, /complete.*tools\/list/);
-  assert.match(discovery, /all pagination/);
-  for (const evidence of ["search miss", "truncated", "incomplete"]) assert.ok(discovery.includes(evidence));
-  assert.match(discovery, /pause routing before bundled creative steps/);
-  const fallback = guide.split("## Unavailable or unmatched")[1];
-  assert.match(fallback, /complete declarations.*confirm.*absent/);
-  assert.match(fallback, /successful catalog lookup.*no match/);
+  const discovery = guide.split("## 查询和选择工作流")[1].split("## 直接执行")[0];
+  assert.match(discovery, /完整工具声明.*`tools\/list` 取完所有分页/);
+  for (const evidence of ["搜索无结果", "结果被截断", "声明不完整"]) assert.ok(discovery.includes(evidence));
+  assert.match(discovery, /无法取得完整声明或查询失败时，.*暂停选择工作流/);
+  const fallback = guide.split("## 目录不可用或没有匹配项")[1];
+  assert.match(fallback, /完整声明确认没有 `skill_catalog`/);
+  assert.match(fallback, /目录查询成功但没有匹配项/);
 });
 
 for (const [id] of Object.entries(discoveryLimits)) test(`${id} pauses routing without local creative fallback`, () => {

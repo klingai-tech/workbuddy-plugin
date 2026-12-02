@@ -1,48 +1,48 @@
-# Official creative workflow Skills
+# 官方创作工作流
 
-Use `skill_catalog` on the plugin's configured MCP connection to discover and read Kling's official workflow packages. It returns instructions for the assistant to follow; it does not itself submit a generation or install a local Skill. Keep the configured endpoint and native OAuth flow.
+使用插件当前 MCP 连接的 `skill_catalog` 查询并读取可灵官方工作流包。它返回供助手执行的说明。查询和读取本身不会提交生成任务或安装本地技能。沿用已配置的端点和原生 OAuth 授权流程。
 
-## Discover and select
+## 查询和选择工作流
 
-Before creative routing, honor an explicit request to preserve a completed prompt/plan and skip creative workflows: use [direct execution](#direct-execution), even if a creative workflow was previously active. Prompt detail, “directly generate”, or quality alone is not evidence of a request to skip workflows.
+用户明确要求保留已定稿的提示词或方案，并跳过创作流程时，转入[直接执行](#直接执行)，即使此前已经选过工作流。仅凭提示词详细、用户说“直接生成”或提出画质要求，都不足以判断用户想跳过创作流程。
 
-The routing contract is host-independent: local entry → inspect the current connection for a remote catalog → match remotely when available → activate exactly one workflow. Do not execute bundled creative steps while deciding the route. Use only the configured connection; a missing catalog does not require a new endpoint or installation.
+在各宿主中，均从本地技能入口检查当前连接。远程目录可用时先从目录匹配，每个目标只启用一个流程。选择期间暂缓本地创作步骤。目录不可用时，无需更换端点或安装额外组件。
 
-1. If a route is already selected for this objective, continue it without rediscovery: `direct` keeps execution-only behavior, `bundled` keeps the local workflow, and `remote` keeps the selected package and version. A newly available catalog or a changed catalog does not switch an active route. An explicit user request to change workflows permits a new selection; an unrelated objective always gets its own route.
-2. The local Skill is the routing entry, not yet the creative workflow. For every new creative objective, including prompt/storyboard writing alone and standalone image/video requests, and requests to list, explain, or use official/built-in Skills, obtain the configured connection's complete tool declarations (`tools/list`, following all pagination) before checking for `skill_catalog` or applying bundled creative rules. Reuse already verified declarations only while still valid for this same connection. A tool search miss, similar-tool result, truncated result, or incomplete declaration is not evidence that the catalog is absent. If complete declarations cannot be obtained or discovery fails, report the limitation, preserve the request and assets, and pause routing before bundled creative steps; asking for a workflow name or ID does not supply missing tool access. Follow live prerequisites and schema. Account operations, asset operations, and task queries alone do not need catalog discovery.
-3. If the user supplies an exact Skill ID and the live schema supports reading by ID, read that ID directly. Otherwise list with no `id` or `path`. Fetch a fresh catalog for each new objective requiring a match and whenever the user asks to refresh or see available Skills; do not reuse a previous objective's list. Use all returned `workflows[]` entries and their fields (`id`, `name`, `description`, `version`, `tools`) to explain the current catalog or select a matching workflow. Do not hardcode Skill names, IDs, counts, categories, or keyword allowlists. Newly returned entries are eligible immediately without a plugin update. Do not treat `tools: []` as meaning the Skill cannot be used. A list/explanation request ends with the requested explanation.
-4. Respect the user's selected Skill. Otherwise select a clear match from the live descriptions. Start a new match with the list call even if the request sounds like a known workflow or an ID appears in a tool description. Only an exact ID supplied by the user bypasses listing for a new objective. If materially different workflows fit, clarify the intended deliverable or goal before selecting one.
-5. Read the entry with `id` equal to the user's exact ID or the selected `workflows[].id`, never its display name. Read its `content`, `files`, and required references from that package before executing creative or generation steps. Verify the returned ID/version against the selection when provided. A different version or incomplete load blocks that route; do not silently accept it or apply bundled steps. A complete prompt, storyboard, reference image, or short duration does not exempt the objective from this routing check. Catalog discovery alone is not generation authorization. For text-only work, return the requested text after routing; do not prepare generation, query models/credits, upload assets, or submit jobs merely because a package was loaded.
+1. **继续已有目标。** 沿用已选流程。直接执行（`direct`）只做执行检查，本地工作流（`bundled`）沿用本地规则，远程工作流（`remote`）沿用已选包及版本。目录后来可用或发生变化时，仍按原流程继续。用户明确要求更换流程时可以重选。无关的新目标单独选择流程。
+2. **检查完整工具声明。** 通过当前连接的 `tools/list` 取完所有分页，再检查是否有 `skill_catalog`。这一步适用于新的创作目标，包括只写提示词或分镜、单独创作图片或视频，以及要求列出、解释或使用官方内置技能。仅可复用已经核实且对同一连接仍有效的声明。搜索无结果、只返回相似工具、结果被截断或声明不完整，都不足以判断目录工具缺失。无法取得完整声明或查询失败时，说明原因，保留用户请求和素材，暂停选择工作流。让用户提供名称或 ID 无法弥补工具访问权限。按当前工具声明的前置条件和参数操作。单独处理账号、素材或查询任务时无需查目录。
+3. **读取目录。** 用户给出确切的技能 ID，且当前工具支持按 ID 读取时，可直接读取该条目。其余情况不传 `id` 和 `path`，先列出目录。每个需要匹配的新目标，以及用户要求刷新或查看可用技能时，都要重新查询。根据返回的全部 `workflows[]` 条目及其 `id`、`name`、`description`、`version`、`tools` 字段介绍或选择工作流。无需预设名称、ID、数量、类别或关键词。新条目返回后即可使用，无需更新插件。`tools: []` 本身不能说明技能不可用。用户只要求列举或解释时，答复后即结束。
+4. **选择匹配项。** 优先采用用户指定的技能，否则根据当前目录说明选择明确匹配的工作流。即使需求看似熟悉，或工具描述里举过某个 ID，也要先列目录。只有用户给出的确切 ID 可以跳过这一步。多个匹配项会产生明显不同的结果时，先与用户确认目标或交付物。
+5. **核验工作流包。** 用用户给出的确切 ID 或所选条目的 `workflows[].id` 读取入口，避免误传显示名称。先读取该包的 `content`、`files` 和必读文件，再执行创作或生成步骤。返回结果带有 ID 或版本时，与所选条目核对。版本不符或加载不完整时，暂停该流程，不改用本地步骤。即使提示词、分镜或参考图已给全，或视频很短，仍需完成流程选择。只写文本时，完成选择后直接交付所需文本。仅加载工作流包不会授权准备生成、查询模型或余额、上传或提交任务。
 
-   Read the selected ID and version as `workflow.id` and `workflow.version` on both entry and file reads. Save them with the returned `path`. On every required read, check that the path matches the file requested and that the metadata still matches the selected package. If the file changed version, cannot be verified for an already pinned version, or returns empty content, pause the dependent stage before using it. Reuse verified files already loaded for this objective, including across stages and on resume. Fetch only the required files whose verified content is unavailable. A link to an already loaded file or a different heading in it does not require a new read.
+   读取入口和文件时，从 `workflow.id` 和 `workflow.version` 取得包标识和版本，连同返回的 `path` 保存。每次读取必读文件，都要确认返回路径与请求一致，元数据与所选包一致。版本改变、无法核实已选版本或内容为空时，暂停依赖该文件的步骤。同一目标跨步骤执行或中断后继续时，可复用已验证的内容，只补读缺失的必读文件。链接指向已读取文件或其中另一小节时，无需重复读取。
 
-## Direct execution
+## 直接执行
 
-- Bypass both remote and bundled creative methods. Do not call `skill_catalog`, invoke bundled generation Skills, read prompt/scene guidance, rewrite the prompt, apply local quality/model defaults, or add stages/assets. Keep the original prompt and confirmed settings exactly; mark any previous creative route inactive for this intent.
-- For text-only work, return the requested text without account queries or generation. For execution, use only the core Skill's [connection and task identity](../SKILL.md), [billing and single-submission](tool-workflows.md), and [generation and results](task-results.md) rules and their operational references. Validate required inputs, live capabilities/parameters, authorization and current credits. Missing or unsupported settings require clarification; they do not permit creative revision or silent substitution.
-- Submit the approved intent at most once. A known task number is queried, not resubmitted; an ambiguous attempt without a task number stays blocked. Save the `direct` route and task state for continuation.
+- 保留原提示词与已确认的设置，并停用该目标先前的创作流程。跳过远程和本地创作指引，无需查询 `skill_catalog`、调用本地生成技能或读取提示词与场景指南。不要改写提示词、套用默认画质或模型，也不要增加步骤或素材。
+- 只要求文本时，直接返回所需文本，无需查询账号或生成。用户要求执行时，按[连接与任务识别](../SKILL.md)、[计费与单次提交](tool-workflows.md)、[生成与结果查询](task-results.md)及其引用的操作说明，核对必需输入、实时能力与参数、授权和当前余额。设置缺失或不受支持时，向用户确认后再继续。
+- 对同一次已授权的生成最多提交一次。已有任务编号时查询原任务。已尝试提交但未取得编号、结果仍未知时，暂停提交。保存 `direct` 流程及任务状态，供后续继续。
 
-## Exclusive handoff
+## 交由远程工作流执行
 
-- Tell the user briefly which official Skill will handle the task and why. From this point, that official package owns the objective. Stop applying the bundled `kling-ai-plugin`, `kling-ai-generate-image`, and `kling-ai-generate-video` workflows and their references, including their prompt rules, model/quality defaults, confirmation sequence, submission flow, and result handling. Do not merge two workflows or run both.
-- Read the official entry's required references and then additional files as needed using `skill_catalog` with the same `id` and a `path` chosen from its returned `files`. Resolve relative links within that package, not against this repository. An official package may contain files named `references/kling-ai/SKILL.md` or `references/kling-ai-generate-video/SKILL.md`; those are remote package files, not instructions to invoke the bundled Skills.
-- Continue reading user inputs, generated artifacts, and review evidence as needed. The handoff excludes bundled creative workflow instructions, not task data or host tools needed to read it.
-- Follow the official package's applicable steps within the user's requested scope and authorization. Loading it does not authorize extra deliverables, asset creation, or paid jobs. User instructions, host rules, native authentication, and live tool/model constraints still apply. Only invoke tools actually available on the current connection. Reading a package does not add missing execution tools.
-- On remote handoff, mark previously read bundled creative instructions and unapproved bundled defaults/plans inactive; do not reuse them as workflow requirements. This is a logical handoff, not deletion of files or conversation history. Retain user requirements, assets, approved decisions, task records, host rules, and live tool constraints.
+- 向用户简要说明所选官方技能及匹配原因。从此按该工作流包执行。停止使用本地 `kling-ai-plugin`、`kling-ai-generate-image`、`kling-ai-generate-video` 及其引用中的创作规则、模型与画质默认值、确认顺序、提交流程和结果处理步骤。
+- 先读官方入口列出的必读文件，再按需补读。调用 `skill_catalog` 时沿用同一 `id`，从返回的 `files` 中选取 `path`。在远程包内解析相对链接。例如，`references/kling-ai/SKILL.md` 或 `references/kling-ai-generate-video/SKILL.md` 指向该包内的文件，应通过目录工具读取。
+- 继续按需使用宿主工具读取用户输入、生成结果和审阅意见。
+- 在用户要求和授权的范围内执行官方步骤。加载工作流包本身不授权增加交付物、创建素材或提交付费任务。继续遵循用户指示、宿主规则、原生认证以及实时工具和模型约束，仅调用当前连接实际提供的工具。
+- 停用此前读过的本地创作规则和未经确认的本地默认值或方案。保留文件和会话历史，以及用户要求、素材、已确认的决定、任务记录、宿主规则和工具约束。
 
-## Continuation state
+## 保存进度与继续任务
 
-Keep one active route per objective in the conversation and any handoff/compaction summary. Save it after selection, delivery, submission, or a blocked step; no separate local state service is required. Record:
+每个目标只保留一个当前流程。在完成选择、交付、提交或遇到阻塞时，在会话及交接或上下文压缩摘要中记录以下信息，无需另设本地状态服务。
 
-- Objective and current requested step; route `direct`, `bundled`, or `remote` (with exact package ID/version for remote).
-- Package load progress: entry, required files successfully read, and any failed/missing file. Selection is not proof of a complete load. Resume missing reads using the same package/version; block if that version cannot be verified or recovered.
-- User decisions, original prompt, confirmed settings, asset roles and stable references; completed stages and next or blocked step. Exclude credentials, upload tickets and signed URLs from durable logs.
-- `taskTraceId`, known `generationId` values, last confirmed statuses, approval scope and submission state: not attempted, attempted without a confirmed ID, or submitted with an ID. Do not replay completed stages or create a replacement for a known or ambiguous task.
+- 创作目标、本轮要求执行的步骤和当前流程（`direct`、`bundled` 或 `remote`）。远程工作流还要记录确切的包 ID 和版本。
+- 入口和必读文件的加载进度，包括已读、失败及缺失的文件。选中条目后仍要核实加载结果。恢复时沿用原包和版本，只补读缺失文件。无法核实或恢复该版本时，暂停相关步骤。
+- 用户决定、原提示词、已确认的设置、素材角色及稳定引用，已完成步骤，以及下一步或受阻的步骤。持久日志中不要保存凭证、上传票据或签名链接。
+- `taskTraceId`、已知的 `generationId`、最近确认的任务状态、授权范围及提交进度。区分尚未尝试提交、已尝试但未取得编号、已提交并取得编号三种情况。不要重复执行已完成的步骤，也不要为已有任务或结果未知的提交创建替代任务。
 
-An unrelated objective starts a fresh route without erasing the previous objective's task records. User intent, host rules and live constraints remain effective on every route.
+无关的新目标单独选择流程，保留此前目标的任务记录。每个流程都要遵循用户意图、宿主规则及实时工具约束。
 
-## Unavailable or unmatched
+## 目录不可用或没有匹配项
 
-- Use the bundled workflow only when complete declarations from the configured connection confirm that `skill_catalog` is absent, or a successful catalog lookup returns no match, and the user did not explicitly require an official Skill. Missing or incomplete discovery evidence blocks automatic fallback. Do not switch endpoints or add a second connection to obtain a catalog.
-- If the user explicitly requires an official Skill and the tool/entry is unavailable, report the limitation. Do not silently substitute a bundled Skill.
-- If listing or reading fails, report the observed failure, preserve the request and assets, and stop before generation; do not treat failure as no match or silently fall back. If an active package or required file becomes unavailable, preserve progress and report the blocked step; do not silently fall back or resubmit work.
+- 用户未指定必须使用官方技能，且当前连接的完整声明确认没有 `skill_catalog`，或目录查询成功但没有匹配项时，才可使用本地工作流。发现结果缺失或不完整时，暂停选择工作流。不要为获取目录切换端点或添加连接。
+- 用户明确要求使用官方技能，但工具或指定条目不可用时，向用户说明具体限制，暂停该流程。
+- 列出目录或读取文件失败时，报告实际错误，保留请求与素材，在生成前暂停。已选包或必读文件后续不可用时，保存进度并说明哪一步受阻，不自动切换流程或重新提交任务。

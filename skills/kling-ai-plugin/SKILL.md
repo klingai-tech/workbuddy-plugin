@@ -7,18 +7,17 @@ description: 在 WorkBuddy 中为 Kling AI 编写图像提示词、视频提示�
 
 使用本包 `mcp.json` 中的 `kling-ai-plugin` 连接器。OAuth 由 WorkBuddy 管理，不索取 API Key、不覆盖客户端注册信息，不在日志中保存凭证、私有账号字段或签名 URL。
 
-## Request routing
+## 选择工作流
 
-First check submission state. Query a known `generationId` on its original connection and pause an attempted submission with no confirmed ID. Continue an active `direct`, `bundled`, or `remote` route with its existing package version and stage. Direct execution requires the user's explicit request to preserve a completed plan and skip creative workflows.
+先检查任务是否已经提交。已取得 `generationId` 时，用原连接查询该任务。已尝试提交但未取得任务编号时，暂停提交。继续已有任务时，沿用已选流程（`direct`、`bundled` 或 `remote`）、工作流包版本和当前步骤。只有用户明确要求保留定稿并跳过创作流程时，才选择直接执行。
 
-For a new creative objective, including a text-only prompt, storyboard, or advertising plan:
+每个新的创作目标都要先选择工作流，包括只写提示词、分镜或广告方案的请求。
 
-1. Obtain the configured connection's complete tool declarations, including all pagination. A search miss, similar-tool result, truncated result, or incomplete declaration cannot establish that `skill_catalog` is absent. If complete declarations cannot be obtained, preserve the request, report the limitation, and pause routing before bundled creative steps.
-2. When the declarations include `skill_catalog`, call it without `id` or `path` before matching or drafting. Only an exact ID supplied by the user permits a first call with `id`; an example ID in a tool description, a remembered ID, or an inferred match still requires the list call. If the catalog is absent from complete declarations or a successful list has no match, use the bundled route only when the user has not specified a remote workflow.
-3. Read the selected package and its required files using [creative workflow routing](references/workflow-routing.md). For text-only work, use the accessible catalog without initiating login or querying models/credits.
+1. 读取当前连接的完整工具声明，取完所有分页。搜索无结果、只返回相似工具、结果被截断或声明不完整，都不足以判断 `skill_catalog` 是否可用。无法取得完整声明时，保留用户请求，说明原因并暂停选择工作流。
+2. 声明中有 `skill_catalog` 时，先不传 `id` 和 `path` 查询目录，再匹配工作流或起草内容。只有用户给出确切 ID 时，首次调用才可直接传 `id`。工具说明中的示例、记忆中的 ID 或推测的匹配项都要先查目录。完整声明确认没有目录工具，或目录查询成功但没有匹配项时，若用户未指定远程工作流，可使用本地工作流。
+3. 按[创作工作流选择规则](references/workflow-routing.md)读取所选工作流包及其必读文件。只写文本时，使用当前可访问的目录，无需发起登录或查询模型、余额。
 
-A loaded remote package owns creative instructions and required file reads; stop applying bundled creative guidance and defaults for that objective. Direct execution preserves the original prompt and confirmed settings and performs only necessary execution checks. The creative steps and defaults below apply only to the bundled route. Routing does not authorize generation, uploads, or extra deliverables.
-
+远程工作流加载完成后，按该包的创作指引读取文件并执行。直接执行时，保留原提示词和已确认的设置，只做必要检查。下文的创作步骤和默认设置仅适用于本地工作流。生成、上传或增加交付物仍须符合用户授权。
 
 ## 按请求加载规则
 
