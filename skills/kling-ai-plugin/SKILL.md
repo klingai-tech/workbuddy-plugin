@@ -7,9 +7,22 @@ description: 在 WorkBuddy 中为 Kling AI 编写图像提示词、视频提示�
 
 使用本包 `mcp.json` 中的 `kling-ai-plugin` 连接器。OAuth 由 WorkBuddy 管理，不索取 API Key、不覆盖客户端注册信息，不在日志中保存凭证、私有账号字段或签名 URL。
 
+## Request routing
+
+First check submission state. Query a known `generationId` on its original connection and pause an attempted submission with no confirmed ID. Continue an active `direct`, `bundled`, or `remote` route with its existing package version and stage. Direct execution requires the user's explicit request to preserve a completed plan and skip creative workflows.
+
+For a new creative objective, including a text-only prompt, storyboard, or advertising plan:
+
+1. Obtain the configured connection's complete tool declarations, including all pagination. A search miss, similar-tool result, truncated result, or incomplete declaration cannot establish that `skill_catalog` is absent. If complete declarations cannot be obtained, preserve the request, report the limitation, and pause routing before bundled creative steps.
+2. When the declarations include `skill_catalog`, call it without `id` or `path` before matching or drafting. Only an exact ID supplied by the user permits a first call with `id`; an example ID in a tool description, a remembered ID, or an inferred match still requires the list call. If the catalog is absent from complete declarations or a successful list has no match, use the bundled route only when the user has not specified a remote workflow.
+3. Read the selected package and its required files using [creative workflow routing](references/workflow-routing.md). For text-only work, use the accessible catalog without initiating login or querying models/credits.
+
+A loaded remote package owns creative instructions and required file reads; stop applying bundled creative guidance and defaults for that objective. Direct execution preserves the original prompt and confirmed settings and performs only necessary execution checks. The creative steps and defaults below apply only to the bundled route. Routing does not authorize generation, uploads, or extra deliverables.
+
+
 ## 按请求加载规则
 
-- 先区分本轮要交付的是创作文本、待确认的生成设置、已授权的生成，还是已有任务的结果。只写提示词或分镜时直接交付创作内容，无需查询账号或上传。只准备最终设置时查询实时能力，给出方案后等待用户确认。
+- 先区分本轮要交付的是创作文本、待确认的生成设置、已授权的生成，还是已有任务的结果。只写提示词或分镜时，先完成只读目录发现与流程匹配，再交付创作内容；无需查询模型、余额或上传。只准备最终设置时查询实时能力，给出方案后等待用户确认。
 - **图片生成提交前先查余额。** 调用 `text_to_image` 或 `image_to_image` 前，必须先调用同一连接的 `query_membership_and_credits`。未查到本轮余额、余额非正数或明确不足时，本轮不调用生成工具。暂停时按[恢复生成](references/tool-workflows.md#积分不足后的恢复)保留原任务。
 - 图片提示词、图片生成、编辑、海报与参考图创作使用[图像生成 Skill](../kling-ai-generate-image/SKILL.md)。图生图复用仍有效的原素材 URL，`inputType` 使用工具 Schema 的字面值，声明 `URL` 时使用大写 `URL`。
 - 视频提示词、分镜、缺少必需素材时的下一步、视频生成及选型使用[视频生成 Skill](../kling-ai-generate-video/SKILL.md)。生成时优先推荐当前账号返回且满足需求的 `omni_ref_video` 可灵 4.0 模型。

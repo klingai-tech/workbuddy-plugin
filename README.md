@@ -2,6 +2,8 @@
 
 在 WorkBuddy 对话里用可灵 AI 生成图片和视频、查看生成进度，并复用主体库和动作库里的素材。
 
+处理创作请求时，插件会先读取完整的工具声明和远程工作流目录，只写提示词或分镜时也会执行这一步。如果搜索未找到结果、结果被截断或工具声明不完整，插件会暂停路由。
+
 `main` 分支适用于在 **klingai.com** 登录的可灵账号，连接地址为 `https://klingai.com/mcp/plugin`。海外账号请使用 [`global` 分支](https://github.com/klingai-tech/workbuddy-plugin/tree/global)。
 
 ## 快速开始

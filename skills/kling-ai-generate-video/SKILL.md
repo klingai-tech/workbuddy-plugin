@@ -5,6 +5,9 @@ description: 在 WorkBuddy 中为 Kling AI 编写视频提示词或分镜，处�
 
 # Kling AI 视频生成
 
+Before using the creative rules below, follow [creative workflow routing](../kling-ai-plugin/references/workflow-routing.md), including prompt-only work and direct Skill invocation. Continue an existing route without rediscovery. A selected remote package owns the objective; stop using bundled creative guidance and follow its entry and required files. On `direct`, preserve the original prompt/settings and use execution checks only. Apply the creative defaults below only on `bundled`. Incomplete tool discovery or catalog/read failure blocks automatic local fallback.
+
+
 使用本包 `mcp.json` 中 `kling-ai-plugin` 连接的实时工具与模型定义。先确定用户本轮要的交付物。
 
 | 当前请求 | 本轮交付 |
